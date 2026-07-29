@@ -48,13 +48,19 @@ if [ "$GAME_DISPLAY_VERSION" != "unknown" ]; then
     sed -i "s/^DisplayVersion=.*/DisplayVersion=${GAME_DISPLAY_VERSION}/" "$BUILD/App/AppInfo/appinfo.ini"
 fi
 
-# ── Icons (template placeholders) ────────────────────────────────────────
-echo "==> Copying icons..."
-cp "$TEMPLATE/App/AppInfo/appicon.ico"     "$BUILD/App/AppInfo/appicon.ico"
-cp "$TEMPLATE/App/AppInfo/appicon_16.png"  "$BUILD/App/AppInfo/appicon_16.png"
-cp "$TEMPLATE/App/AppInfo/appicon_32.png"  "$BUILD/App/AppInfo/appicon_32.png"
-cp "$TEMPLATE/App/AppInfo/appicon_75.png"  "$BUILD/App/AppInfo/appicon_75.png"
-cp "$TEMPLATE/App/AppInfo/appicon_128.png" "$BUILD/App/AppInfo/appicon_128.png"
+# ── Icons (custom via ICON_PATH, falling back to template placeholders) ──
+if [ -f "$ICON_GENERATED_DIR/appicon.ico" ]; then
+    echo "==> Copying generated icons..."
+    ICON_SRC_DIR="$ICON_GENERATED_DIR"
+else
+    echo "==> Copying template placeholder icons..."
+    ICON_SRC_DIR="$TEMPLATE/App/AppInfo"
+fi
+cp "$ICON_SRC_DIR/appicon.ico"     "$BUILD/App/AppInfo/appicon.ico"
+cp "$ICON_SRC_DIR/appicon_16.png"  "$BUILD/App/AppInfo/appicon_16.png"
+cp "$ICON_SRC_DIR/appicon_32.png"  "$BUILD/App/AppInfo/appicon_32.png"
+cp "$ICON_SRC_DIR/appicon_75.png"  "$BUILD/App/AppInfo/appicon_75.png"
+cp "$ICON_SRC_DIR/appicon_128.png" "$BUILD/App/AppInfo/appicon_128.png"
 
 # ── Template Readme ──────────────────────────────────────────────────────
 cp "$TEMPLATE/App/Readme.txt" "$BUILD/App/Readme.txt"

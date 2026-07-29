@@ -23,7 +23,9 @@ for arg in "$@"; do
 done
 
 bash "$SCRIPTS_DIR/fetch.sh"
+bash "$SCRIPTS_DIR/icon.sh"
 bash "$SCRIPTS_DIR/package.sh"
+bash "$SCRIPTS_DIR/launcher.sh"
 
 "$DO_ZIP" && bash "$SCRIPTS_DIR/zip.sh"
 "$DO_PAF" && bash "$SCRIPTS_DIR/paf.sh"

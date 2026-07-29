@@ -25,6 +25,9 @@ TEMPLATE_VERSION="${TEMPLATE_VERSION:-3.9.0}"
 PA_INSTALLER_VERSION="${PA_INSTALLER_VERSION:-3.9.0}"
 PA_TOOL_PATH="${PA_TOOL_PATH:-}"
 ROM_PATH="${ROM_PATH:-}"
+ICON_PATH="${ICON_PATH:-}"
+PA_LAUNCHER_PATH="${PA_LAUNCHER_PATH:-}"
+PA_LAUNCHER_VERSION="${PA_LAUNCHER_VERSION:-2.2.9}"
 
 # ── Derived paths ────────────────────────────────────────────────────────
 RESOURCES="$PROJECT_ROOT/resources"
@@ -43,11 +46,19 @@ ROM_FILENAME="Sonic_Knuckles_wSonic3.bin"
 ROM_STAGING="$GAME/$ROM_FILENAME"
 METADATA_FILE="$GAME/data/metadata.json"
 
+ICON_GENERATED_DIR="$RESOURCES/icon_generated"
+
 # ── PortableApps.com Installer tool ──────────────────────────────────────
 PA_TOOL_CACHE_DIR="$RESOURCES/PortableApps.comInstaller"
 PA_TOOL_CACHE_EXE="$PA_TOOL_CACHE_DIR/PortableApps.comInstaller.exe"
 PA_TOOL_PAF="$RESOURCES/PortableApps.comInstaller_${PA_INSTALLER_VERSION}.paf.exe"
 PA_TOOL_URL="https://downloads.sourceforge.net/portableapps/PortableApps.comInstaller_${PA_INSTALLER_VERSION}.paf.exe"
+
+# ── PortableApps.com Launcher Generator (recompiles the launcher exe) ────
+PA_LAUNCHER_CACHE_DIR="$RESOURCES/PortableApps.comLauncher"
+PA_LAUNCHER_CACHE_EXE="$PA_LAUNCHER_CACHE_DIR/PortableApps.comLauncherGenerator.exe"
+PA_LAUNCHER_PAF="$RESOURCES/PortableApps.comLauncher_${PA_LAUNCHER_VERSION}.paf.exe"
+PA_LAUNCHER_URL="https://downloads.sourceforge.net/portableapps/PortableApps.comLauncher_${PA_LAUNCHER_VERSION}.paf.exe"
 
 # ── URLs ─────────────────────────────────────────────────────────────────
 TEMPLATE_URL="https://downloads.sourceforge.net/portableapps/PortableApps.com_Application_Template_${TEMPLATE_VERSION}.zip"
